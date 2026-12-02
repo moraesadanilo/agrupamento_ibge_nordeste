@@ -1,0 +1,7 @@
+@"
+.venv/
+.cache_ibge/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+"@ | Out-File -FilePath .gitignore -Encoding utf8
