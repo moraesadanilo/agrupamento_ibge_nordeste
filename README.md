@@ -12,9 +12,9 @@ Projeto final da disciplina **Aprendizado Não-Supervisionado (2026.2)**.
 
 | Nome | GitHub |
 |---|---|
-| DANILO ARAUJO DE MORAES | [@usuario] |
-| JOÃO PEDRO DE SOUZA CORINGA | [@usuario] |
-| SUELTON MIGUEL DA SILVA | [@usuario] |
+| DANILO ARAUJO DE MORAES | @moraesadanilo |
+| JOÃO PEDRO DE SOUZA CORINGA | @Devjotapedro |
+| SUELTON MIGUEL DA SILVA | @sueltom |
 
 ## Sumário
 
@@ -30,6 +30,7 @@ Projeto final da disciplina **Aprendizado Não-Supervisionado (2026.2)**.
 ## 1. Problema
 
 Políticas públicas costumam tratar o Nordeste como um bloco, ou dividi-lo por estado. Investigamos se os dados sugerem outra divisão: municípios parecidos em economia, trabalho, demografia, educação e saneamento, estejam onde estiverem.
+
 
 ## 2. Dataset
 
