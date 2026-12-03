@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Como se agrupam os municípios do Nordeste?</title>
+<style>
+@page{size:13.333in 7.5in;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root{--az:#0b4f6c;--tx:#1d2b33;--t2:#4c5b64;--cl:#eef4f7;--c0:#d95f02;--c1:#7570b3;--c2:#1b9e77;--c3:#e6ab02}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:var(--tx);font-size:25px;line-height:1.35}
+section{width:13.333in;height:7.5in;padding:.42in .7in 0;position:relative;overflow:hidden;page-break-after:always}
+section:last-of-type{page-break-after:auto}
+h1{font-size:62px;line-height:1.1;margin:0 0 .25in;max-width:10.5in}
+h2{font-size:39px;line-height:1.15;margin:0 0 .22in;color:var(--az)}
+p{margin:0 0 .12in}
+.nav{font-size:16px;color:#7c8a92;margin-bottom:.16in}.nav b{color:var(--az)}
+.fim{position:absolute;left:0;right:0;bottom:0;background:var(--az);color:#fff;padding:.17in .7in;min-height:.82in;display:flex;align-items:center;font-size:25px;font-weight:600}
+.escuro{background:var(--az);color:#fff}.escuro h2{color:#fff}
+.g{display:grid;gap:.35in}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--cl);padding:.22in .24in;border-radius:8px}
+.card h3{margin:0 0 .06in;font-size:26px;color:var(--az)}.card p{margin:0;font-size:22px;color:var(--t2)}
+.num{font-size:60px;font-weight:700;line-height:1.05;color:var(--az)}
+img{display:block;margin:0 auto;max-width:100%}
+figure{margin:0;text-align:center}figcaption{font-size:21px;color:var(--t2)}figcaption b{color:var(--tx)}
+table{border-collapse:collapse;width:100%;font-size:22px}th,td{padding:7px 12px;text-align:right;border-bottom:1px solid #d5dde1}th:first-child,td:first-child{text-align:left}th{color:var(--az)}
+.x{display:flex;align-items:stretch;gap:.14in}.fluxo .card{flex:1;padding:.2in .18in}.fluxo i{align-self:center;font-style:normal;font-size:34px;color:var(--az)}
+.perfil{border-radius:8px;background:var(--cl);padding:.18in .2in .2in;border-top:9px solid}
+.perfil h3{margin:0;font-size:25px;line-height:1.15;min-height:.62in}.perfil .n{font-size:20px;color:var(--t2);margin:.03in 0 .1in}
+.b{font-size:18px;margin-bottom:.075in}.b div{display:flex;justify-content:space-between}.b span{display:block;height:11px;border-radius:0 4px 4px 0}
+.perfil .d{font-size:19px;line-height:1.28;margin:.12in 0 0;color:var(--tx)}
+.leg{display:flex;flex-direction:column;gap:.1in;font-size:22px}.leg i{display:inline-block;width:20px;height:20px;border-radius:4px;margin-right:10px;vertical-align:-3px}
+ol{margin:0;padding-left:.45in}ol li{margin-bottom:.15in}
+.gr .card{padding:.32in}.gr .card h3{font-size:30px}.gr .card p{font-size:26px}.gr>div>p{font-size:27px}
+.pr{padding-left:.55in;padding-right:.55in}.pr h2{margin-bottom:.14in}.pr .fim{padding-left:.55in}.pr figcaption{margin-bottom:.05in;font-size:20px;line-height:1.25}.tx{font-size:23px}.leg2{font-size:19px;color:var(--t2);margin:.08in 0 0}.lg2{display:grid;grid-template-columns:1fr 1fr;font-size:18px;gap:.04in .1in;margin-top:.08in}.rf{font-size:17px;color:#a9c6d3;white-space:nowrap}section::after{content:counter(p);position:absolute;right:.35in;bottom:.26in;font-size:18px;color:#fff;z-index:2}section{counter-increment:p}section:first-of-type::after{content:""}
+</style></head><body>
+
+<section class="escuro" style="padding-top:.4in;text-align:center"><img src="img/capa.png" style="height:4.2in;margin-bottom:.2in"><h1 style="font-size:50px;white-space:nowrap;max-width:none;margin-bottom:.12in">Como se agrupam os municípios do Nordeste?</h1><p style="font-size:29px">O que indicadores demográficos e socioeconômicos revelam</p><p style="margin-top:.4in;font-size:23px">Danilo Araujo de Moraes · João Pedro de Souza Coringa · Suelton Miguel da Silva<br>Aprendizado Não-Supervisionado · 2026.2</p></section>
+
+<section><div class="nav"><b>1 Pergunta</b> · 2 Dados · 3 Representação · 4 Métodos · 5 Resultados · 6 Conclusão</div>
+<h2>O mapa político mostra estados. E os dados, mostram o quê?</h2>
+<div style="text-align:center;max-width:11in;margin:1.05in auto 0"><p style="font-size:46px;line-height:1.3"><b>Como se agrupam os municípios do Nordeste de acordo com indicadores demográficos e socioeconômicos?</b></p><p style="margin-top:.5in;font-size:30px;color:var(--t2)">Municípios do mesmo estado se parecem?<br>E os que estão distantes, podem ser do mesmo tipo?</p></div>
+<div class="fim">Para responder, primeiro precisamos descrever cada município com números.</div></section>
+
+<section><div class="nav">1 Pergunta · <b>2 Dados</b> · 3 Representação · 4 Métodos · 5 Resultados · 6 Conclusão</div>
+<h2>Cada município é descrito por 20 indicadores do IBGE</h2>
+<div class="g g3" style="margin-bottom:.25in"><div><div class="num">1.794</div>municípios, dos 9 estados</div><div><div class="num">20</div>indicadores numéricos</div><div><div class="num">0</div>valores ausentes</div></div>
+<div class="g g4" style="gap:.2in"><div class="card"><h3>Economia</h3><p>PIB e impostos per capita, peso de agro, indústria, serviços e setor público</p></div><div class="card"><h3>Trabalho</h3><p>salário médio, emprego e ocupação formais</p></div><div class="card"><h3>Demografia</h3><p>densidade, crescimento, urbanização, crianças, idosos, envelhecimento e dependência</p></div><div class="card"><h3>Serviços</h3><p>alfabetização, água, esgoto e coleta de lixo</p></div></div>
+<p style="margin-top:.2in;font-size:22px;color:var(--t2)">Censos 2010 e 2022, PIB e CEMPRE 2021, via API. Usamos taxas e valores per capita, para não agrupar só por tamanho.</p>
+<div class="fim">Mas os indicadores têm escalas diferentes e alguns se repetem. É preciso prepará-los.</div></section>
+
+<section class="pr"><div class="nav">1 Pergunta · 2 Dados · <b>3 Representação</b> · 4 Métodos · 5 Resultados · 6 Conclusão</div>
+<h2>Preparamos os dados para comparar de forma justa</h2>
+<div class="g" style="grid-template-columns:1fr 1.15fr 1.2fr;gap:.3in;align-items:start"><figure><figcaption><b>1. Sem repetição: 20 → 18</b><br>saem 2 quase idênticas (r &gt; 0,95)</figcaption><img src="img/p_red.png" style="max-height:4.2in"></figure><figure><figcaption><b>2. Menos assimetria, com log</b><br>assimetria antes (cinza) e depois (azul)</figcaption><img src="img/p_log.png" style="max-height:4.2in"></figure><figure><figcaption><b>3. Mesma escala</b><br>StandardScaler: média 0, desvio 1</figcaption><img src="img/p_esc.png" style="max-height:4.2in"></figure></div>
+<div class="fim">Agora os 18 indicadores pesam igual. Podemos resumi-los em menos dimensões?</div></section>
+
+<section class="pr"><div class="nav">1 Pergunta · 2 Dados · <b>3 Representação</b> · 4 Métodos · 5 Resultados · 6 Conclusão</div>
+<h2>O PCA resume 18 indicadores e revela dois eixos</h2>
+<div class="g" style="grid-template-columns:1fr 1fr 1fr;gap:.3in;align-items:start"><figure><figcaption><b>10 componentes guardam 90,7%</b><br>da variância: é o que vai aos algoritmos</figcaption><img src="img/p_var.png" style="max-height:4.2in"></figure><figure><figcaption><b>1º eixo (34,5%): desenvolvimento</b><br>urbano e econômico × setor público</figcaption><img src="img/p_pc1.png" style="max-height:4.2in"></figure><figure><figcaption><b>2º eixo (14,0%): idade</b><br>jovens (azul) × envelhecidos (laranja)</figcaption><img src="img/p_pc2.png" style="max-height:4.2in"></figure></div>
+<div class="fim">Todos os algoritmos recebem essas 10 dimensões. Antes de agrupar, vamos olhar.</div></section>
+
+<section class="pr"><div class="nav">1 Pergunta · 2 Dados · <b>3 Representação</b> · 4 Métodos · 5 Resultados · 6 Conclusão</div>
+<h2>Mudamos parâmetros e sementes: a nuvem permanece</h2>
+<img src="img/p_nuvem.png" style="max-height:4.55in"><p class="leg2">Cor = 1º eixo do PCA. Confiança = <i>trustworthiness</i>. Só visualização. A ilhota isolada volta no slide 14.</p>
+<div class="fim">Conclusão 1: há um contínuo. Será que os algoritmos enxergam grupos dentro dele?</div></section>
+
+<section><div class="nav">1 Pergunta · 2 Dados · 3 Representação · <b>4 Métodos</b> · 5 Resultados · 6 Conclusão</div>
+<h2>Quatro algoritmos, quatro ideias diferentes de "grupo"</h2>
+<div class="g g4" style="gap:.2in"><div class="card"><h3>K-Means</h3><p>cada grupo gira em torno de um centro</p><p style="margin-top:.14in"><b>Variamos:</b> k, semente e nº de reinícios</p></div><div class="card"><h3>Hierárquico</h3><p>une os mais parecidos, passo a passo</p><p style="margin-top:.14in"><b>Variamos:</b> k e critério de ligação</p></div><div class="card"><h3>GMM</h3><p>grupos elípticos, com probabilidade</p><p style="margin-top:.14in"><b>Variamos:</b> k, covariância e semente</p></div><div class="card"><h3>DBSCAN</h3><p>regiões densas, e o resto é atípico</p><p style="margin-top:.14in"><b>Variamos:</b> raio (eps) e mínimo de vizinhos</p></div></div>
+<p style="margin:.32in 0 .12in;color:var(--az);font-weight:600">Como julgamos os resultados</p>
+<div class="g g4" style="gap:.2in;font-size:22px"><div><b>Silhueta ↑</b><br>cada um está mais perto do próprio grupo?</div><div><b>Davies-Bouldin ↓</b><br>grupos compactos e separados?</div><div><b>DBCV ↑</b><br>há vazios de densidade entre eles?</div><div><b>BIC ↓ e ARI ↑</b><br>ajuste sem excesso, e concordância entre partições</div></div>
+<div class="fim">A primeira decisão é a mais importante: quantos grupos procurar?</div></section>
+
+<section class="pr"><div class="nav">1 Pergunta · 2 Dados · 3 Representação · 4 Métodos · <b>5 Resultados</b> · 6 Conclusão</div>
+<h2>Por que quatro grupos?</h2>
+<div class="g" style="grid-template-columns:2.1fr 1fr;gap:.3in;align-items:start"><img src="img/p_k.png" style="max-height:5in"><div class="tx"><p><b>k=2 é o mais forte</b>, mas é quase só um corte no desenvolvimento:</p><img src="img/p_k2.png" style="max-height:1.75in;margin-bottom:.1in"><p><b>k=4</b> é máximo local da silhueta e o menor BIC.</p><p><b>Contra:</b> k=6 tem Davies-Bouldin melhor, e a inércia não mostra cotovelo.</p></div></div>
+<div class="fim">Conclusão 2: k=4 é a tipologia mais útil, não a única possível. E os outros parâmetros?</div></section>
+
+<section class="pr"><div class="nav">1 Pergunta · 2 Dados · 3 Representação · 4 Métodos · <b>5 Resultados</b> · 6 Conclusão</div>
+<h2>Cada parâmetro foi testado, e muda o resultado</h2>
+<div class="g" style="grid-template-columns:.85fr 1.9fr 1fr;gap:.3in;align-items:start"><figure><figcaption><b>K-Means: semente</b> (ARI)</figcaption><img src="img/p_seed.png" style="max-height:1.95in"></figure><figure><figcaption><b>Hierárquico: ligação</b>, com k=4</figcaption><img src="img/p_link.png" style="max-height:1.95in"></figure><figure><figcaption><b>GMM: covariância</b> (BIC, mil)</figcaption><img src="img/p_cov.png" style="max-height:1.95in"></figure></div><div class="g" style="grid-template-columns:1.7fr 1fr;gap:.35in;margin-top:.1in;align-items:center"><figure><figcaption><b>DBSCAN: tamanho do 2º maior grupo</b>, em 60 combinações</figcaption><img src="img/p_db.png" style="max-height:2.05in"></figure><div class="tx" style="font-size:20px"><p>Reiniciar 50 vezes estabiliza o K-Means.</p><p>Ligação simples e média: silhueta alta, mas quase todos em um só grupo.</p><p>DBSCAN: o 2º grupo nunca passa de 24 municípios.</p></div></div>
+<div class="fim">Conclusão 3: não existem dois grandes grupos separados por densidade.</div></section>
+
+<section class="pr"><div class="nav">1 Pergunta · 2 Dados · 3 Representação · 4 Métodos · <b>5 Resultados</b> · 6 Conclusão</div>
+<h2>Os métodos cortam a mesma nuvem em lugares diferentes</h2>
+<div class="g g4" style="gap:.15in"><figure><img src="img/m_km.png" style="height:2in"><figcaption><b>K-Means</b></figcaption></figure><figure><img src="img/m_ward.png" style="height:2in"><figcaption><b>Hierárquico (Ward)</b></figcaption></figure><figure><img src="img/m_gmm.png" style="height:2in"><figcaption><b>GMM</b></figcaption></figure><figure><img src="img/m_db.png" style="height:2in"><figcaption><b>DBSCAN</b> · atípicos em preto</figcaption></figure></div>
+<div class="g" style="grid-template-columns:1.45fr 1fr;margin-top:.14in;align-items:start"><table><tr><th>Com k=4</th><th>Silhueta ↑</th><th>D.-Bouldin ↓</th><th>DBCV ↑</th><th>ARI*</th></tr><tr><td><b>K-Means</b></td><td><b>0,159</b></td><td><b>1,81</b></td><td>−0,62</td><td>1,00</td></tr><tr><td>Ward</td><td>0,122</td><td>2,19</td><td>−0,58</td><td>0,33</td></tr><tr><td>GMM</td><td>0,080</td><td>2,37</td><td>−0,57</td><td>0,31</td></tr></table><div class="tx" style="font-size:21px"><p><b>ARI de 0,3:</b> pouca concordância entre os métodos.</p><p><b>DBCV negativo:</b> sem vazios de densidade.</p><p>* concordância com o K-Means k=4. Cores ordenadas por PIB per capita médio.</p></div></div>
+<div class="fim">Conclusão 4: o corte é uma escolha. O K-Means tem os grupos mais compactos.</div></section>
+
+<section style="padding-left:.5in;padding-right:.5in"><div class="nav">1 Pergunta · 2 Dados · 3 Representação · 4 Métodos · <b>5 Resultados</b> · 6 Conclusão</div>
+<h2>Quem são os quatro perfis?</h2>
+<div class="g g4" style="gap:.18in" id="perfis"></div>
+<div class="fim">Essas diferenças aparecem em todos os 18 indicadores?</div></section>
+
+<section class="pr"><div class="nav">1 Pergunta · 2 Dados · 3 Representação · 4 Métodos · <b>5 Resultados</b> · 6 Conclusão</div>
+<h2>O que distingue cada perfil, indicador por indicador</h2>
+<div class="g" style="grid-template-columns:1.1fr 1fr;gap:.3in;align-items:start"><figure><figcaption>Desvios em relação à média do Nordeste</figcaption><img src="img/p_heat.png" style="max-height:4.75in"></figure><figure><figcaption><b>Maior PIB per capita, mas esgoto baixo:</b> agro e indústria</figcaption><img src="img/p_pib.png" style="max-height:4.75in"></figure></div>
+<div class="fim">Conclusão 5: produzir mais não garante serviços melhores. Onde estão esses perfis?</div></section>
+
+<section class="pr"><div class="nav">1 Pergunta · 2 Dados · 3 Representação · 4 Métodos · <b>5 Resultados</b> · 6 Conclusão</div>
+<h2>Os perfis atravessam os estados, mas a geografia pesa</h2>
+<div class="g" style="grid-template-columns:.85fr 1.2fr;gap:.35in;align-items:start"><div><img src="img/mapa.png" style="max-height:4.15in"><div class="leg lg2"><div><i style="background:var(--c0)"></i>Rurais jovens</div><div><i style="background:var(--c1)"></i>Pequenos envelhecidos</div><div><i style="background:var(--c2)"></i>Polos urbanos</div><div><i style="background:var(--c3)"></i>Agro e indústria</div></div></div><div><figure><figcaption><b>% dos municípios de cada estado</b>: todos têm os quatro perfis</figcaption><img src="img/p_uf.png" style="max-height:2.7in"></figure><figure><figcaption><b>Coincidência com as divisões oficiais</b>: quase nula</figcaption><img src="img/p_ari.png" style="max-height:1.4in"></figure><p class="leg2" style="margin-top:.03in">Avaliação externa: estado e região não entraram no ajuste.</p></div></div>
+<div class="fim">Conclusão 6: o estado muda a proporção, não define o perfil. E quem foge do padrão?</div></section>
+
+<section class="pr"><div class="nav">1 Pergunta · 2 Dados · 3 Representação · 4 Métodos · <b>5 Resultados</b> · 6 Conclusão</div>
+<h2>Duas exceções: a fronteira agrícola e os atípicos</h2>
+<div class="g" style="grid-template-columns:1fr 1.05fr 1.05fr;gap:.25in;align-items:start"><div><img src="img/mapa_ilha.png" style="max-height:4.1in"><div class="leg" style="font-size:18px;gap:.04in;margin-top:.05in"><div><i style="background:#b3470a"></i>27 da fronteira agrícola</div><div><i style="background:#1d2b33"></i>atípicos do DBSCAN*</div></div></div><div><figure><figcaption><b>27 da fronteira</b>: agro e PIB muito altos</figcaption><img src="img/p_ilz.png" style="max-height:2.15in"></figure><figure><figcaption><b>Existe fora do UMAP</b>: Jaccard por k</figcaption><img src="img/p_jac.png" style="max-height:2.15in"></figure></div><div><figure><figcaption><b>77 atípicos</b>: indicador mais extremo</figcaption><img src="img/p_at.png" style="max-height:2.25in"></figure><div class="tx" style="font-size:20px;margin-top:.1in"><p><b>PIB:</b> Tasso Fragoso/MA<br><b>Cresce:</b> Extremoz/RN<br><b>Encolhe:</b> Catarina/CE<br><b>Salário:</b> S. Francisco do Conde/BA</p><p>Nenhuma capital é atípica.</p><p style="font-size:16px;color:var(--t2)">* 9 atípicos são também da fronteira</p></div></div></div>
+<div class="fim">Conclusão 7: o subgrupo mais nítido é pequeno, e k=4 o dilui em agro e indústria.</div></section>
+
+<section class="pr"><div class="nav">1 Pergunta · 2 Dados · 3 Representação · 4 Métodos · 5 Resultados · <b>6 Conclusão</b></div>
+<h2>Limites: os perfis não são categorias naturais</h2>
+<div class="g" style="grid-template-columns:1.2fr 1fr;gap:.3in;align-items:start"><figure><figcaption><b>Agro e indústria é difuso</b> (K-Means)</figcaption><img src="img/p_sil.png" style="max-height:3.5in"></figure><figure><figcaption><b>Há municípios de fronteira</b> (GMM)</figcaption><img src="img/p_prob.png" style="max-height:3.5in"></figure></div><div class="g g3" style="font-size:21px;margin-top:.2in;gap:.3in"><div><b>Dados:</b> anos de 2021 e 2022, só emprego formal.</div><div><b>PIB não é renda</b>, e médias escondem desigualdade interna.</div><div><b>Descrever não é explicar:</b> nada aqui é causal.</div></div>
+<div class="fim">Com esses cuidados, já podemos responder à pergunta inicial.</div></section>
+
+<section class="escuro"><div class="nav" style="color:#a9c6d3">1 Pergunta · 2 Dados · 3 Representação · 4 Métodos · 5 Resultados · <b style="color:#fff">6 Conclusão</b></div>
+<h2 style="font-size:43px;margin-top:.1in">Os municípios formam um contínuo, que quatro perfis ajudam a descrever</h2>
+<ol style="font-size:27px;margin-top:.35in"><li>O que mais os diferencia é o <b>desenvolvimento urbano e econômico</b>, seguido da <b>idade da população</b>. <span class="rf">slide 5</span></li><li>Não há fronteiras nítidas: os perfis são uma <b>tipologia útil</b>, não categorias naturais. <span class="rf">slide 6, 8 a 10</span></li><li>Os perfis <b>atravessam os estados</b>: o estado muda a proporção, não o perfil. <span class="rf">slide 13</span></li><li><b>Produzir mais não basta:</b> maior PIB per capita, mas só 20% de rede de esgoto. <span class="rf">slide 12</span></li><li>O subgrupo mais nítido é a <b>fronteira agrícola</b>, com 27 municípios. <span class="rf">slide 14</span></li></ol>
+<p style="position:absolute;bottom:.4in;font-size:21px;color:#cfe1e9">Obrigado! · github.com/moraesadanilo/agrupamento_ibge_nordeste</p></section>
+
+<script>
+const G=[["Rurais jovens e vulneráveis",472,"c0",[45,10,77,53],"Mais crianças e a menor alfabetização. <b>Ex.:</b> Água Branca/AL, Granja/CE"],
+["Pequenos e envelhecidos",817,"c1",[62,28,79,51],"Mais idosos por criança, serviços melhores que os rurais. <b>Ex.:</b> Icó/CE, Cerro Corá/RN"],
+["Polos urbanos e de serviços",267,"c2",[83,44,87,28],"Maior emprego formal e as 9 capitais. <b>Ex.:</b> Crato/CE, Lagarto/SE"],
+["Agro e indústria",238,"c3",[62,20,80,24],"Maior PIB per capita, indicadores sociais medianos. <b>Ex.:</b> Pastos Bons/MA, Ubajara/CE"]];
+const R=["População urbana","Rede de esgoto","Alfabetização","Economia: setor público"];
+document.getElementById("perfis").innerHTML=G.map(g=>`<div class="perfil" style="border-color:var(--${g[2]})"><h3>${g[0]}</h3><div class="n">${g[1]} municípios</div>${R.map((r,i)=>`<div class="b"><div>${r}<b>${g[3][i]}%</b></div><span style="width:${g[3][i]}%;background:var(--${g[2]})"></span></div>`).join("")}<p class="d">${g[4]}</p></div>`).join("");
+</script></body></html>
