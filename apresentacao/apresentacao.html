@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Como se agrupam os municípios do Nordeste?</title>
+<style>
+@page{size:13.333in 7.5in;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:#1f2a33;font-size:25px;line-height:1.4}
+section{width:13.333in;height:7.5in;padding:.5in .7in;page-break-after:always;position:relative;overflow:hidden;counter-increment:p}
+section:last-child{page-break-after:auto}
+section:not(.capa)::after{content:counter(p);position:absolute;right:.4in;bottom:.25in;color:#8a979f;font-size:14px}
+h1{font-size:54px;line-height:1.15;margin:0 0 .25in}
+h2{font-size:36px;line-height:1.2;margin:0 0 .22in;color:#0b4f6c}
+.capa{background:#0b4f6c;color:#fff;padding-top:2in}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:.4in;align-items:start}
+.g64{grid-template-columns:1.75fr 1fr}.g35{grid-template-columns:1fr 1.7fr}.peq{font-size:20px}.peq table{font-size:19px}.g46{grid-template-columns:1fr 1.35fr}
+img{max-width:100%;max-height:5.6in;display:block;margin:0 auto}
+table{border-collapse:collapse;width:100%;font-size:22px}
+th,td{padding:7px 10px;border-bottom:1px solid #ccd5da;text-align:left}th{color:#0b4f6c}
+ul,ol{margin:.05in 0;padding-left:.28in}li{margin-bottom:.1in}
+.nota{background:#eef5f8;padding:.14in .2in;margin-top:.18in}
+b.d{color:#b3470a}
+</style></head><body>
+<section class="capa"><h1>Como se agrupam os municípios do Nordeste?</h1><p style="font-size:26px">Agrupamento por indicadores demográficos e socioeconômicos</p><p style="margin-top:.8in">Danilo Araujo de Moraes · João Pedro de Souza Coringa · Suelton Miguel da Silva<br>Aprendizado Não-Supervisionado · 2026.2</p></section>
+
+<section><h2>A divisão por estado descreve bem os municípios?</h2>
+<p><b>Pergunta:</b> como se agrupam os 1.794 municípios do Nordeste de acordo com indicadores demográficos e socioeconômicos?</p>
+<ul><li>Políticas públicas costumam usar o estado como unidade, mas municípios de um mesmo estado podem ser muito diferentes.</li><li>Não há rótulo de "perfil": o método precisa encontrar a estrutura sozinho.</li><li>UF e regiões ficam fora do ajuste. Só as usamos no fim, para comparar.</li></ul>
+<div class="nota"><b>Resposta:</b> formam um contínuo. Quatro perfis ajudam a descrevê-lo, e um pequeno subgrupo da fronteira agrícola se destaca.</div></section>
+
+<section><h2>O dataset: 1.794 municípios e 20 indicadores do IBGE</h2>
+<table><tr><th>Tema</th><th>Indicadores</th><th>Fonte</th></tr>
+<tr><td>Economia (6)</td><td>PIB e impostos per capita, peso de agro, indústria, serviços e setor público</td><td>PIB Municipal 2021</td></tr>
+<tr><td>Trabalho (3)</td><td>salário médio, emprego formal, ocupação formal</td><td>CEMPRE 2021</td></tr>
+<tr><td>Demografia (7)</td><td>densidade, crescimento, urbanização, envelhecimento, dependência, crianças, idosos</td><td>Censo 2010 e 2022</td></tr>
+<tr><td>Educação e saneamento (4)</td><td>alfabetização, rede de água, rede de esgoto, coleta de lixo</td><td>Censo 2022</td></tr></table>
+<ul style="margin-top:.2in"><li>Só valores <b>relativos</b>, para não agrupar apenas por tamanho. Nenhum valor ausente.</li><li>Coleta via API, revisada: corrigimos a troca entre água e esgoto e a soma de subcategorias, que gerava percentuais acima de 100%.</li></ul></section>
+
+<section><h2>Como cada município virou um vetor de números</h2>
+<div class="duas g46"><div><ol><li><b>Redundância:</b> saem 2 variáveis com |r| &gt; 0,95. Restam <b>18</b>.</li><li><b>Assimetria:</b> log(1+x) em emprego formal, indústria e salário.</li><li><b>Escala:</b> StandardScaler (média 0, desvio 1).</li><li><b>PCA:</b> 10 componentes, 90,7% da variância.</li></ol><div class="nota">Todos os algoritmos recebem a <b>mesma</b> matriz de 1.794 × 10.</div></div><img src="../figuras/pca_variancia.png"></div></section>
+
+<section><h2>Dois eixos principais: desenvolvimento urbano e idade</h2>
+<div class="duas g46"><div><ul><li><b>PC1 (34,5%)</b>: impostos, emprego formal, urbanização e alfabetização, em oposição ao peso do setor público.</li><li><b>PC2 (14,0%)</b>: municípios jovens em oposição aos envelhecidos.</li><li><b>PC3 (9,5%)</b>: agropecuários, mais velhos e pouco densos, em oposição a densos e de serviços.</li></ul></div><img src="../figuras/pca_cargas.png"></div></section>
+
+<section><h2>t-SNE: uma nuvem contínua, com qualquer perplexidade</h2>
+<div class="duas g64"><img src="../figuras/tsne.png"><div><ul><li>Cor = PC1, que varia aos poucos.</li><li>Testamos perplexidade 10, 30 e 50 e duas sementes.</li><li><i>Trustworthiness</i> de 0,95 a 0,96: os vizinhos do mapa são vizinhos reais.</li><li>Só visualização: o t-SNE distorce distâncias e densidades.</li></ul></div></div></section>
+
+<section><h2>UMAP: a mesma nuvem, com uma ilhota que investigamos depois</h2>
+<div class="duas g64"><img src="../figuras/umap.png"><div><ul><li><b>n_neighbors</b> 5, 15, 50: do local ao global.</li><li><b>min_dist</b> 0 e 0,3: compactação.</li><li>Agrupar no UMAP <b>infla</b> a silhueta: 0,41 no mapa, mas menos de 0,1 nos dados.</li></ul></div></div></section>
+
+<section><h2>Quatro famílias de algoritmos e as métricas para julgá-las</h2>
+<div class="duas"><table><tr><th>Método</th><th>Ideia</th></tr><tr><td>K-Means</td><td>cada grupo tem um centro</td></tr><tr><td>Hierárquico</td><td>une os mais próximos, passo a passo</td></tr><tr><td>GMM</td><td>mistura de elipses, com probabilidade</td></tr><tr><td>DBSCAN</td><td>regiões densas, o resto é atípico</td></tr></table>
+<table><tr><th>Métrica</th><th>O que diz</th></tr><tr><td>Silhueta ↑</td><td>o município está no grupo certo?</td></tr><tr><td>Davies-Bouldin ↓</td><td>grupos compactos e separados?</td></tr><tr><td>DBCV ↑</td><td>há separação por densidade?</td></tr><tr><td>BIC ↓</td><td>ajuste com penalidade à complexidade</td></tr><tr><td>ARI ↑</td><td>duas partições concordam?</td></tr></table></div></section>
+
+<section><h2>K-Means: k=2 é o mais forte, k=4 é o mais informativo</h2>
+<img src="../figuras/kmeans_k.png" style="max-height:2.9in">
+<ul><li><b>k=2</b>: silhueta 0,257, mas só separa mais e menos desenvolvidos.</li><li><b>k=4</b>: máximo local da silhueta (0,157 contra 0,147 e 0,138 nos vizinhos) e ARI entre sementes de 0,95.</li><li><b>n_init</b>: com 1 inicialização o ARI entre sementes é 0,62. Com 50, 0,95.</li><li>O cotovelo não é claro: k=4 é escolha de interpretabilidade apoiada em evidências.</li></ul></section>
+
+<section><h2>GMM e hierárquico: mais evidência para k=4, e uma armadilha</h2>
+<div class="duas g35"><div><img src="../figuras/gmm_bic.png" style="max-height:2.9in"><ul><li>Menor BIC: covariância <b>full</b>, <b>4 componentes</b>.</li><li>15,6% dos municípios com probabilidade abaixo de 0,7: estão na fronteira.</li></ul></div><div><img src="../figuras/hierarquico.png" style="max-height:2.9in"><ul><li><i>Single</i> e <i>average</i> têm silhueta alta, mas põem mais de 99% em um só grupo.</li><li>Por isso usamos <b>Ward</b>.</li></ul></div></div></section>
+
+<section><h2>DBSCAN: uma massa única e 77 municípios atípicos</h2>
+<div class="duas g64"><img src="../figuras/dbscan_grade.png"><div><ul><li>60 combinações de eps e min_samples.</li><li>O segundo maior grupo nunca passa de <b>24</b> municípios. DBCV máximo: 0,08.</li><li>Não há vales de densidade entre grandes grupos.</li><li>Escolha: eps=2,8 e min_samples=10, com 4,3% de ruído, para examinar atípicos.</li></ul></div></div></section>
+
+<section class="peq"><h2>Comparação: os métodos veem o mesmo eixo, com cortes diferentes</h2>
+<table><tr><th>Método</th><th>Silhueta ↑</th><th>Davies-Bouldin ↓</th><th>DBCV ↑</th><th>ARI com K-Means k=4</th></tr><tr><td>K-Means k=2</td><td>0,257</td><td>1,57</td><td>−0,63</td><td>0,28</td></tr><tr><td><b>K-Means k=4</b></td><td><b>0,159</b></td><td><b>1,81</b></td><td>−0,62</td><td>1,00</td></tr><tr><td>Ward k=4</td><td>0,122</td><td>2,19</td><td>−0,58</td><td>0,33</td></tr><tr><td>GMM k=4</td><td>0,080</td><td>2,37</td><td>−0,57</td><td>0,31</td></tr></table>
+<img src="../figuras/comparacao.png" style="max-height:3in;margin-top:.15in"></section>
+
+<section class="peq"><h2>Podemos confiar? Há estrutura, mas ela é modesta</h2>
+<div class="duas"><img src="../figuras/linha_base_nula.png"><div><table><tr><th>Teste do K-Means k=4</th><th>ARI</th></tr><tr><td>sem PCA</td><td>0,97</td></tr><tr><td>sem os logs extras</td><td>0,86</td></tr><tr><td>bootstrap (média / mínimo)</td><td>0,76 / 0,33</td></tr><tr><td>sem os atípicos</td><td>0,69</td></tr><tr><td><b class="d">com as 2 redundantes</b></td><td><b class="d">0,41</b></td></tr></table><ul style="margin-top:.15in"><li>Silhueta real 0,157, contra no máximo 0,133 em dados <b>sem grupos</b>.</li><li>A escolha dos atributos pesa tanto quanto a do algoritmo.</li></ul></div></div></section>
+
+<section class="peq"><h2>Os quatro perfis</h2>
+<div class="duas g46"><img src="../figuras/perfil.png"><table><tr><th>Grupo</th><th>O que distingue</th><th>Exemplos</th></tr><tr><td><b>0 · Rurais jovens e vulneráveis</b> (472)</td><td>45% urbanos, 10% com rede de esgoto, muitas crianças</td><td>Água Branca/AL, Granja/CE</td></tr><tr><td><b>1 · Pequenos e envelhecidos</b> (817)</td><td>mais idosos, 51% da economia no setor público</td><td>Icó/CE, Cerro Corá/RN</td></tr><tr><td><b>2 · Polos urbanos e de serviços</b> (267)</td><td>83% urbanos, 87% alfabetizados, as 9 capitais</td><td>Crato/CE, Lagarto/SE</td></tr><tr><td><b>3 · Agro e indústria</b> (238)</td><td>maior PIB per capita, esgoto em 20%, grupo difuso</td><td>Pastos Bons/MA, Ubajara/CE</td></tr></table></div></section>
+
+<section><h2>Os atípicos e a ilhota da fronteira agrícola</h2>
+<div class="duas"><div><b>77 atípicos (DBSCAN)</b><ul><li><b>PIB per capita</b> (22): Tasso Fragoso/MA, Godofredo Viana/MA</li><li><b>Crescimento</b> (15): Extremoz/RN sobe, Catarina/CE cai</li><li><b>Salário</b> (9): São Francisco do Conde/BA</li><li><b>Estrutura etária</b>: Fernando de Noronha</li><li>Nenhuma capital é atípica</li></ul></div><div><b>27 municípios da fronteira agrícola</b><ul><li>Sul do MA e do PI e oeste da BA: Balsas, Uruçuí, São Desidério...</li><li>Agropecuária +3,6 e PIB per capita +3,2 desvios</li><li>Não é artefato do UMAP: K-Means k=10 (Jaccard 0,93) e Ward (0,85) os recuperam</li><li>Em k=4, 26 dos 27 se diluem no grupo 3</li></ul></div></div></section>
+
+<section class="peq"><h2>Os perfis não repetem os estados, mas a geografia pesa</h2>
+<div class="duas"><img src="../figuras/mapa.png" style="max-height:6in"><div><img src="../figuras/uf.png" style="max-height:3in"><ul><li>ARI com a UF de 0,06, com a região imediata de 0,01.</li><li>Todo estado tem os quatro perfis.</li><li>Maranhão: 75% no grupo 0. Paraíba e RN: cerca de 65% no grupo 1.</li></ul></div></div></section>
+
+<section><h2>Limitações</h2><ul><li><b>Anos diferentes:</b> Censo 2022, PIB e CEMPRE 2021 (pandemia), população estimada de 2021.</li><li><b>Só emprego formal:</b> a informalidade não aparece.</li><li><b>PIB não é renda:</b> uma usina eleva o PIB sem elevar necessariamente a renda local.</li><li><b>Participações setoriais somam 100%</b>, o que cria dependência entre elas.</li><li><b>Sensibilidade</b> aos atributos escolhidos e soluções quase empatadas no K-Means.</li><li><b>Médias municipais</b> escondem desigualdade interna, e nada aqui é causal.</li></ul></section>
+
+<section><h2>Conclusão: um contínuo com quatro perfis úteis</h2><ol><li>Não há grupos nitidamente separados: o DBSCAN vê uma massa só, e a silhueta é baixa.</li><li>O que mais diferencia os municípios é o desenvolvimento urbano-econômico, e depois a idade da população.</li><li>Quatro perfis descrevem bem esse contínuo, como <b>tipologia</b>, não como categorias naturais.</li><li>A fronteira agrícola é o subgrupo mais nítido: 27 municípios.</li><li>Riqueza produzida não garante bons serviços: o grupo 3 tem o maior PIB per capita e 20% de rede de esgoto.</li></ol><div class="nota">Código, dados e notebooks: github.com/moraesadanilo/agrupamento_ibge_nordeste</div></section>
+</body></html>
